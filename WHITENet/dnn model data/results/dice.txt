@@ -1,0 +1,7 @@
+FLAIR: c:\Users\Sai Krishna Puni\OneDrive\Desktop\Deep Learning\WHITE-Net-main\WHITENet\dnn model data\pre\FLAIR.nii
+GT: c:\Users\Sai Krishna Puni\OneDrive\Desktop\Deep Learning\WHITE-Net-main\WHITENet\dnn model data\wmh.nii
+Mask: c:\Users\Sai Krishna Puni\OneDrive\Desktop\Deep Learning\WHITE-Net-main\WHITENet\dnn model data\results\whitenet_FLAIR_WMH_FLAIR_skullstripped.nii
+Predicted WMH : 1445 voxels (4.33 mL)
+Ground truth  : 1648 voxels (4.94 mL)
+Overlap       : 1180 voxels
+Dice score    : 0.7630

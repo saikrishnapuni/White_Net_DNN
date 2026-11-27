@@ -1,0 +1,32 @@
+(Transform "EulerTransform")
+(NumberOfParameters 6)
+(TransformParameters 0.101163 -0.002646 0.009964 -1.807888 1.451825 5.720201)
+(InitialTransformParametersFileName "NoInitialTransform")
+(HowToCombineTransforms "Compose")
+
+// Image specific
+(FixedImageDimension 3)
+(MovingImageDimension 3)
+(FixedInternalImagePixelType "float")
+(MovingInternalImagePixelType "float")
+(Size 232 256 48)
+(Index 0 0 0)
+(Spacing 1.0000000000 1.0000000000 2.9999995232)
+(Origin -115.3133697510 -155.0152282715 -59.9007911682)
+(Direction 0.9993908830 0.0346377598 -0.0042530712 -0.0348978966 0.9919416090 -0.1217948321 0.0000000979 0.1218690798 0.9925461840)
+(UseDirectionCosines "true")
+
+// EulerTransform specific
+(CenterOfRotationPoint -4.3331976832 -15.9502431106 -5.9463671271)
+(ComputeZYX "false")
+
+// ResampleInterpolator specific
+(ResampleInterpolator "FinalBSplineInterpolator")
+(FinalBSplineInterpolationOrder 1)
+
+// Resampler specific
+(Resampler "DefaultResampler")
+(DefaultPixelValue 0.000000)
+(ResultImageFormat "nii")
+(ResultImagePixelType "unsigned short")
+(CompressResultImage "false")

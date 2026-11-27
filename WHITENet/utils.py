@@ -2,8 +2,8 @@ import torch
 import torch.nn as nn
 from torch.nn.functional import relu
 from math import ceil
-from skimage.transform import resize
 import numpy as np
+from scipy import ndimage as ndi
 from scipy.ndimage import zoom
 
 def zero_pad(im,size=(256,256,256)):
@@ -204,14 +204,18 @@ def adaptive_threshold_lesion_load(prob_map, thresh=0.5):
         adaptive_thr = 0.5
         
     # --- Step 3: Apply adaptive threshold ---
-    labeled = measure.label(lesion_mask, connectivity=1)
-    props = measure.regionprops(labeled, intensity_image=prob_map)
+    # Connected components with 6-connectivity (same as skimage connectivity=1).
+    # scipy is used instead of skimage.measure, which was never imported here
+    # and whose compiled DLL can be blocked by Windows Application Control.
+    structure = ndi.generate_binary_structure(lesion_mask.ndim, 1)
+    labeled, n_comp = ndi.label(lesion_mask, structure=structure)
 
-    mask = np.zeros_like(prob_map, dtype=np.uint8)
-    for p in props:
-        if p.area < 5:
-            continue
-        mean_p = p.intensity_mean
-        if mean_p >= adaptive_thr:
-            mask[labeled == p.label] = 1
+    mask = np.zeros(prob_map_np.shape, dtype=np.uint8)
+    if n_comp == 0:
+        return mask
+    labels = np.arange(1, n_comp + 1)
+    areas = ndi.sum(np.ones_like(labeled), labeled, labels)
+    mean_probs = ndi.mean(prob_map_np, labeled, labels)
+    keep = labels[(areas >= 5) & (mean_probs >= adaptive_thr)]
+    mask[np.isin(labeled, keep)] = 1
     return mask
